@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f1">
+  <meta name="description" content="水辺の風、歴史の路地、いつものおいしさ。松戸のまちを歩いて見つけるローカルガイド。">
+  <title>松戸を歩く | MATSUDO CITY GUIDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f1;
+      --ink: #172a26;
+      --muted: #65756e;
+      --green: #245c4b;
+      --lime: #d7ec75;
+      --coral: #e56e4d;
+      --line: #d8ded5;
+      --serif: "Noto Serif JP", serif;
+      --sans: "Zen Kaku Gothic New", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topbar { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 24px 6.2%; color: #fff; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+    .brand-mark { display: grid; width: 36px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; font: 600 13px "DM Sans", sans-serif; }
+    .brand small { display: block; margin-top: 2px; font: 500 9px "DM Sans", sans-serif; letter-spacing: .14em; opacity: .78; }
+    .nav { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 600; }
+    .nav a { transition: opacity .2s; }
+    .nav a:hover { opacity: .65; }
+    .nav .nav-map { padding: 11px 16px; border: 1px solid rgba(255,255,255,.65); border-radius: 2px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; color: white; background: transparent; font-size: 20px; }
+    .hero { position: relative; display: flex; min-height: 690px; height: min(790px, 92svh); align-items: center; overflow: hidden; color: white; background: #35584c; }
+    .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; filter: brightness(.67); animation: arrive 1.1s ease-out both; }
+    .hero::after { position: absolute; inset: 0; content: ""; background: rgba(15, 32, 27, .17); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; width: min(1120px, 88%); margin: 72px auto 0; animation: rise .75s .1s both; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 23px; font: 600 11px "DM Sans", sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { width: 34px; height: 1px; content: ""; background: var(--lime); }
+    h1 { margin: 0; font: 500 72px/1.48 var(--serif); letter-spacing: .02em; }
+    h1 span { color: var(--lime); }
+    .hero-desc { margin: 23px 0 0; font-size: 14px; line-height: 2.1; letter-spacing: .03em; }
+    .hero-bottom { position: absolute; z-index: 1; right: 6.2%; bottom: 30px; left: 6.2%; display: flex; align-items: end; justify-content: space-between; }
+    .hero-place { font-size: 11px; letter-spacing: .1em; }
+    .hero-place strong { display: block; margin-bottom: 5px; font: 500 14px var(--serif); }
+    .scroll-note { display: flex; align-items: center; gap: 13px; font: 500 9px "DM Sans", sans-serif; letter-spacing: .2em; }
+    .scroll-note::after { width: 1px; height: 46px; content: ""; background: var(--lime); }
+    .intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8%; width: min(1060px, 84%); margin: 0 auto; padding: 112px 0 118px; }
+    .section-label { margin: 5px 0 22px; color: var(--green); font: 700 10px "DM Sans", sans-serif; letter-spacing: .17em; }
+    .intro h2, .section-heading h2 { margin: 0; font: 500 34px/1.8 var(--serif); }
+    .intro h2 span { color: var(--green); }
+    .intro-copy { align-self: end; padding-bottom: 5px; color: #4b5c55; font-size: 13px; line-height: 2.2; }
+    .intro-copy p { margin: 0 0 13px; }
+    .text-link { display: inline-flex; align-items: center; gap: 15px; margin-top: 11px; color: var(--green); font-size: 12px; font-weight: 700; }
+    .text-link span { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #91a79b; border-radius: 50%; transition: transform .2s; }
+    .text-link:hover span { transform: translateX(4px); }
+    .discover { padding: 88px 0 100px; color: var(--ink); background: #e9eee5; }
+    .section-inner { width: min(1120px, 88%); margin: 0 auto; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 32px; }
+    .section-heading .section-label { margin-bottom: 11px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 5px; }
+    .filter { min-height: 38px; padding: 0 15px; border: 1px solid #c5d0c7; border-radius: 24px; color: #455951; background: transparent; cursor: pointer; font-size: 11px; transition: .2s; }
+    .filter[aria-pressed="true"], .filter:hover { border-color: var(--green); color: white; background: var(--green); }
+    .spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .spot { min-width: 0; background: var(--paper); transition: transform .25s, opacity .25s; }
+    .spot:hover { transform: translateY(-4px); }
+    .spot[hidden] { display: none; }
+    .spot-image-wrap { position: relative; height: 228px; overflow: hidden; background: #c3d2c4; }
+    .spot-image { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .spot:hover .spot-image { transform: scale(1.04); }
+    .spot-number { position: absolute; top: 13px; left: 14px; display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; color: var(--ink); background: var(--lime); font: 600 11px "DM Sans", sans-serif; }
+    .spot-body { padding: 20px 20px 22px; }
+    .spot-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; }
+    .spot-body h3 { margin: 11px 0 8px; font: 600 19px var(--serif); }
+    .spot-body p { margin: 0; color: #5f6e67; font-size: 11px; line-height: 1.9; }
+    .spot-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 15px; color: var(--green); font-size: 11px; font-weight: 700; }
+    .spot-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .story { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 485px; background: #fff; }
+    .story-photo { min-height: 420px; overflow: hidden; }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .story-copy { align-self: center; max-width: 510px; padding: 65px 12%; }
+    .story-copy h2 { margin: 0 0 19px; font: 500 31px/1.8 var(--serif); }
+    .story-copy p:not(.section-label) { color: #596961; font-size: 12px; line-height: 2.2; }
+    .story-stats { display: flex; gap: 38px; margin-top: 27px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .story-stats strong { display: block; color: var(--green); font: 600 23px "DM Sans", sans-serif; }
+    .story-stats span { color: var(--muted); font-size: 10px; }
+    .visit { position: relative; display: flex; min-height: 390px; align-items: center; overflow: hidden; color: #fff; background: #245c4b; }
+    .visit-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .31; mix-blend-mode: multiply; }
+    .visit-inner { position: relative; width: min(1060px, 84%); margin: 0 auto; }
+    .visit .section-label { color: var(--lime); }
+    .visit h2 { margin: 0; font: 500 35px/1.7 var(--serif); }
+    .visit p:not(.section-label) { margin: 12px 0 24px; font-size: 12px; line-height: 1.9; opacity: .85; }
+    .visit-link { display: inline-flex; align-items: center; gap: 15px; padding: 12px 18px; border: 1px solid rgba(255,255,255,.7); font-size: 11px; font-weight: 600; transition: color .2s, background .2s; }
+    .visit-link:hover { color: var(--green); background: #fff; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 6.2%; color: #637169; font: 500 10px "DM Sans", sans-serif; letter-spacing: .06em; }
+    footer a { color: var(--green); }
+    @keyframes rise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes arrive { from { transform: scale(1.04); } to { transform: scale(1); } }
+    @media (max-width: 760px) {
+      .topbar { padding: 17px 6%; }
+      .menu-toggle { display: block; position: relative; z-index: 2; }
+      .nav { position: absolute; top: 0; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 75px 7% 22px; background: #173a30; }
+      .nav.open { display: flex; }
+      .nav a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+      .nav .nav-map { margin-top: 12px; padding: 12px; border: 1px solid rgba(255,255,255,.5); text-align: center; }
+      .hero { min-height: 650px; height: 88svh; max-height: 820px; }
+      .hero-image { object-position: 58% center; }
+      .hero-content { width: 86%; margin-top: 35px; }
+      h1 { font-size: 48px; line-height: 1.65; }
+      .hero-desc { font-size: 12px; }
+      .hero-bottom { right: 7%; left: 7%; }
+      .intro { grid-template-columns: 1fr; gap: 23px; width: 86%; padding: 75px 0 80px; }
+      .intro h2, .section-heading h2 { font-size: 27px; }
+      .intro-copy { font-size: 12px; }
+      .discover { padding: 70px 0 75px; }
+      .section-inner { width: 88%; }
+      .section-heading { display: block; margin-bottom: 23px; }
+      .filters { margin-top: 22px; }
+      .spot-grid { grid-template-columns: 1fr; gap: 15px; }
+      .spot { display: grid; grid-template-columns: 38% 1fr; }
+      .spot-image-wrap { height: 100%; min-height: 180px; }
+      .spot-body { padding: 16px 14px; }
+      .spot-body h3 { font-size: 16px; }
+      .spot-body p { font-size: 10px; }
+      .spot-meta { font-size: 9px; }
+      .story { grid-template-columns: 1fr; }
+      .story-photo { min-height: 280px; height: 60vw; max-height: 390px; }
+      .story-copy { padding: 42px 8%; }
+      .story-copy h2 { font-size: 27px; }
+      .visit { min-height: 360px; }
+      .visit-inner { width: 86%; }
+      .visit h2 { font-size: 28px; }
+      footer { align-items: flex-start; flex-direction: column; padding: 23px 7%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="松戸を歩く トップ">
+      <span class="brand-mark">M</span>
+      <span>松戸を歩く<small>MATSUDO CITY GUIDE</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#about">松戸について</a>
+      <a href="#spots">まちを歩く</a>
+      <a href="#story">松戸のこと</a>
+      <a class="nav-map" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%88%B8%E5%B8%82" target="_blank" rel="noreferrer">松戸への行き方 ↗</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Matsudo_edogawa.jpg" alt="松戸側から望む江戸川" fetchpriority="high" referrerpolicy="no-referrer">
+      <div class="hero-content">
+        <p class="eyebrow">A little more room to breathe</p>
+        <h1 id="hero-title">松戸、<br><span>暮らしに</span><br>ちょうどいい余白。</h1>
+        <p class="hero-desc">都心から少し離れて、気持ちがほどける。<br>水辺と緑、古いまちの気配に会いにいこう。</p>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-place"><strong>千葉県 松戸市</strong>東京から電車で約 30 分</div>
+        <div class="scroll-note">SCROLL TO EXPLORE</div>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <div>
+        <p class="section-label">01 / ABOUT MATSUDO</p>
+        <h2>急がない日には、<br><span>松戸を歩こう。</span></h2>
+      </div>
+      <div class="intro-copy">
+        <p>江戸川の広い空、宿場町の面影が残る路地、駅前のにぎわい。松戸には、いつもの日常のすぐ隣に、ちょっと寄り道したくなる風景があります。</p>
+        <p>目的地をひとつ決めて、あとは気の向くままに。歩くほどに見つかる、このまちの好きなところ。</p>
+        <a class="text-link" href="#spots">松戸の見どころを見る <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="discover" id="spots">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">02 / FIND YOUR MATSUDO</p>
+            <h2>気になる景色から。</h2>
+          </div>
+          <div class="filters" role="group" aria-label="エリアで絞り込む">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">すべて</button>
+            <button class="filter" type="button" data-filter="river" aria-pressed="false">水辺</button>
+            <button class="filter" type="button" data-filter="history" aria-pressed="false">歴史</button>
+            <button class="filter" type="button" data-filter="green" aria-pressed="false">緑と公園</button>
+            <button class="filter" type="button" data-filter="food" aria-pressed="false">グルメ</button>
+          </div>
+        </div>
+        <div class="spot-grid">
+          <article class="spot" data-area="river">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://upload.wikimedia.org/wikipedia/commons/5/55/Matsudo_edogawa.jpg" alt="松戸の江戸川河川敷" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">01</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>水辺を歩く</span><span>松戸駅から徒歩圏</span></div>
+              <h3>江戸川の河川敷</h3>
+              <p>空が大きく感じられる、まちのひと休み場所。夕暮れどきの散歩にも。</p>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%88%B8%E9%A7%85+%E6%B1%9F%E6%88%B8%E5%B7%9D%E6%B2%B3%E5%B7%9D%E6%95%B7" target="_blank" rel="noopener noreferrer">地図で場所を見る ↗</a>
+            </div>
+          </article>
+          <article class="spot" data-area="history">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Tojo_tei_2009.jpg/960px-Tojo_tei_2009.jpg" alt="戸定邸の外観" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">02</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>歴史にふれる</span><span>松戸駅から徒歩約 10 分</span></div>
+              <h3>戸定邸と戸定が丘歴史公園</h3>
+              <p>明治のたたずまいと静かな庭園。駅の近くで、時間がゆっくり流れます。</p>
+              <a class="spot-link" href="https://www.city.matsudo.chiba.jp/tojo/" target="_blank" rel="noopener noreferrer">公式サイトを見る ↗</a>
+            </div>
+          </article>
+          <article class="spot" data-area="green">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Forest_and_Park_for_the_21st_Century_-_A_2017_6_4.jpg/960px-Forest_and_Park_for_the_21st_Century_-_A_2017_6_4.jpg" alt="21世紀の森と広場" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">03</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>緑の中で過ごす</span><span>八柱駅からバス</span></div>
+              <h3>21世紀の森と広場</h3>
+              <p>森や池をめぐる大きな公園。季節ごとに変わる景色を探しに。</p>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=21%E4%B8%96%E7%B4%80%E3%81%AE%E6%A3%AE%E3%81%A8%E5%BA%83%E5%A0%B4" target="_blank" rel="noopener noreferrer">地図で場所を見る ↗</a>
+            </div>
+          </article>
+          <article class="spot" data-area="history">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://www.hondoji.net/images/title1.jpg" alt="本土寺の写真" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">04</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>季節と歴史にふれる</span><span>北小金駅から徒歩約 10 分</span></div>
+              <h3>本土寺</h3>
+              <p>あじさいや花菖蒲で知られる寺院。花の季節はもちろん、境内の散策も楽しめます。</p>
+              <a class="spot-link" href="https://www.hondoji.net/" target="_blank" rel="noopener noreferrer">公式サイトを見る ↗</a>
+            </div>
+          </article>
+          <article class="spot" data-area="history">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://cdn.prod.website-files.com/6469eb15fb9d4d54cc384e17/6550c592862544131dc4b68f_FG8C0769.webp" alt="松戸神社の境内" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">05</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>まちの神社を訪ねる</span><span>松戸駅から徒歩約 7 分</span></div>
+              <h3>松戸神社</h3>
+              <p>江戸川近くに鎮座する松戸の鎮守。川辺の散歩とあわせて立ち寄れます。</p>
+              <a class="spot-link" href="https://www.matsudojinja.com/" target="_blank" rel="noopener noreferrer">公式サイトを見る ↗</a>
+            </div>
+          </article>
+          <article class="spot" data-area="food">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=960&q=80" alt="ラーメンとスープ" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">06</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>ラーメン</span><span>松戸駅周辺</span></div>
+              <h3>松戸のラーメン店を探す</h3>
+              <p>醤油、塩、つけ麺まで。散歩のあとに立ち寄れるお店を地図で探せます。</p>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%88%B8%E9%A7%85+%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3" target="_blank" rel="noopener noreferrer">地図でお店を見る ↗</a>
+            </div>
+          </article>
+          <article class="spot" data-area="food">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=960&q=80" alt="焼きたての料理" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">07</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>ご当地の味</span><span>松戸市内</span></div>
+              <h3>松戸の街中華と定食</h3>
+              <p>ボリュームある定食や懐かしい中華料理。気軽に寄れるまちのお店を探してみませんか。</p>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%88%B8%E5%B8%82+%E7%94%BA%E4%B8%AD%E8%8F%AF+%E5%AE%9A%E9%A3%9F" target="_blank" rel="noopener noreferrer">地図でお店を見る ↗</a>
+            </div>
+          </article>
+          <article class="spot" data-area="food">
+            <div class="spot-image-wrap">
+              <img class="spot-image" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=960&q=80" alt="カフェで人気のスイーツ" loading="lazy" referrerpolicy="no-referrer">
+              <span class="spot-number">08</span>
+            </div>
+            <div class="spot-body">
+              <div class="spot-meta"><span>カフェ・スイーツ</span><span>松戸駅周辺</span></div>
+              <h3>散歩のあとのカフェタイム</h3>
+              <p>コーヒーや焼き菓子でひと休み。駅前から少し離れた小さなお店巡りにもぴったりです。</p>
+              <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%88%B8%E9%A7%85+%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener noreferrer">地図でお店を見る ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-photo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/JR_Matsudo_station_2012.jpg/1280px-JR_Matsudo_station_2012.jpg" alt="松戸駅の駅舎" loading="lazy" referrerpolicy="no-referrer">
+      </div>
+      <div class="story-copy">
+        <p class="section-label">03 / THE STORY OF MATSUDO</p>
+        <h2>宿場町から、<br>今の暮らしへ。</h2>
+        <p>江戸川の渡しと水戸街道が交わる松戸は、かつて人とものが行き交う宿場町でした。まちのあちこちに残る歴史の気配は、新しい日常の風景と自然に溶け合っています。</p>
+        <div class="story-stats">
+          <div><strong>1601</strong><span>松戸宿が成立した年</span></div>
+          <div><strong>約 30 分</strong><span>東京駅から電車で</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit">
+      <img class="visit-image" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1800&q=80" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div class="visit-inner">
+        <p class="section-label">COME AND FIND YOUR PLACE</p>
+        <h2>次の休日は、松戸へ。</h2>
+        <p>駅を降りたら、まずは川のほうへ歩いてみる。</p>
+        <a class="visit-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%88%B8%E9%A7%85" target="_blank" rel="noreferrer">松戸駅を地図で見る <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="#top">松戸を歩く / MATSUDO CITY GUIDE</a>
+    <span class="credits">写真: <a href="https://commons.wikimedia.org/wiki/File:Matsudo_edogawa.jpg">江戸川・Shinden</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) / <a href="https://commons.wikimedia.org/wiki/File:Tojo_tei_2009.jpg">戸定邸・Wiiii</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) / <a href="https://commons.wikimedia.org/wiki/File:Forest_and_Park_for_the_21st_Century_-_A_2017_6_4.jpg">21世紀の森と広場・Nesnad</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) / <a href="https://www.hondoji.net/">本土寺（公式サイト）</a> / <a href="https://commons.wikimedia.org/wiki/File:JR_Matsudo_station_2012.jpg">松戸駅・QBK</a> (CC0)</span>
+    <span>© 2026 MATSUDO CITY GUIDE</span>
+  </footer>
+  <script>
+    const filterButtons = document.querySelectorAll(".filter");
+    const spots = document.querySelectorAll(".spot");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedArea = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        spots.forEach((spot) => {
+          spot.hidden = selectedArea !== "all" && spot.dataset.area !== selectedArea;
+        });
+      });
+    });
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "メニューを開く" : "メニューを閉じる");
+      menuToggle.textContent = isOpen ? "☰" : "×";
+      navigation.classList.toggle("open", !isOpen);
+    });
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "メニューを開く");
+        menuToggle.textContent = "☰";
+        navigation.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
